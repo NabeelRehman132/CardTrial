@@ -1,0 +1,355 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nabeel Ur Rehman & Dur e Fishan- Wedding Invitation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #faf7f2;
+            --card-bg: #ffffff;
+            --primary-gold: #c5a059;
+            --text-dark: #333333;
+            --text-muted: #777777;
+            --accent-border: #e6d7bc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* --- Envelope / Cover Overlay --- */
+        #envelope-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #fdfbf7 0%, #edf1e4 100%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        .envelope-card {
+            background: #ffffff;
+            padding: 40px 20px;
+            border-radius: 12px;
+            border: 2px solid var(--accent-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            max-width: 90%;
+            width: 380px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-card:hover {
+            transform: scale(1.02);
+        }
+
+        .wax-seal {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #e6c587, #c5a059);
+            border-radius: 50%;
+            margin: 20px auto 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            color: #fff;
+            font-size: 1.2rem;
+        }
+
+        /* --- Main Content Container --- */
+        #main-content {
+            opacity: 0;
+            transition: opacity 1.2s ease;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            padding: 40px 0 20px;
+        }
+
+        .sub-title {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: var(--primary-gold);
+            text-transform: uppercase;
+        }
+
+        .main-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: var(--primary-gold);
+            margin: 15px 0;
+        }
+
+        .details-text {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid var(--accent-border);
+            border-radius: 12px;
+            padding: 30px 20px;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary-gold);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* --- Countdown --- */
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .time-box {
+            background: var(--bg-color);
+            padding: 12px 5px;
+            border-radius: 8px;
+            border: 1px solid var(--accent-border);
+        }
+
+        .time-num {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary-gold);
+        }
+
+        .time-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* --- Timeline --- */
+        .timeline-item {
+            margin: 15px 0;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--accent-border);
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .time-val {
+            font-weight: 600;
+            color: var(--primary-gold);
+            font-size: 1rem;
+        }
+
+        .event-val {
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        /* --- RSVP Form --- */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            text-align: left;
+        }
+
+        label {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--accent-border);
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            background: #fdfdfd;
+        }
+
+        button.submit-btn {
+            background: var(--primary-gold);
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button.submit-btn:hover {
+            background: #b08d4a;
+        }
+
+        .map-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: transparent;
+            color: var(--primary-gold);
+            border: 1px solid var(--primary-gold);
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .map-btn:hover {
+            background: var(--primary-gold);
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cover Envelope Overlay -->
+    <div id="envelope-overlay" onclick="openInvitation()">
+        <div class="envelope-card">
+            <p class="sub-title">You Are Invited To</p>
+            <p style="font-family: 'Cinzel', serif; margin-top: 10px; font-size: 1.1rem;">The Wedding Ceremony</p>
+            <div class="wax-seal">N & D</div>
+            <p style="margin-top: 20px; font-size: 0.8rem; color: var(--text-muted);">Tap to open invitation</p>
+        </div>
+    </div>
+
+    <!-- Main Invitation Content -->
+    <div id="main-content">
+        <header>
+            <p class="sub-title">Welcome to the Wedding Ceremony</p>
+            <h1 class="main-names">Nabeel Ur Rehman & Dur e Fishan</h1>
+            <div class="details-text">
+                <p><strong>Nabeel Ur Rehman</strong></p>
+                <p>Son of Mr. Khalil Ur Rehman</p>
+                <p style="margin: 10px 0;">&</p>
+                <p><strong>Dur e Fishan</strong></p>
+                <p>Daughter of Falah Falah</p>
+            </div>
+            <p style="font-style: italic; color: var(--text-muted); font-size: 0.9rem;">
+                "Join us for an evening of love, laughter, duas, and unforgettable memories."
+            </p>
+        </header>
+
+        <!-- Live Countdown Section -->
+        <div class="section-card">
+            <h2>The Celebration Begins In</h2>
+            <div class="countdown-grid">
+                <div class="time-box"><div class="time-num" id="days">00</div><div class="time-label">Days</div></div>
+                <div class="time-box"><div class="time-num" id="hours">00</div><div class="time-label">Hours</div></div>
+                <div class="time-box"><div class="time-num" id="minutes">00</div><div class="time-label">Mins</div></div>
+                <div class="time-box"><div class="time-num" id="seconds">00</div><div class="time-label">Secs</div></div>
+            </div>
+        </div>
+
+        <!-- Schedule Section -->
+        <div class="section-card">
+            <h2>Schedule of Events</h2>
+            <div class="timeline-item">
+                <div class="time-val">09:00 PM</div>
+                <div class="event-val">Guest Arrival</div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-val">10:00 PM</div>
+                <div class="event-val">Nikkah Ceremony and Bride Entry</div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-val">11:00 PM</div>
+                <div class="event-val">Dinner</div>
+            </div>
+        </div>
+
+        <!-- Venue Location Section -->
+        <div class="section-card">
+            <h2>Venue & Location</h2>
+            <p style="font-weight: 600; font-size: 1.1rem; color: var(--primary-gold);">Vincy Banquet</p>
+            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.9rem;">
+                Sector 5-H, Near 2 Minute Chowrangi,<br>North Karachi, Karachi
+            </p>
+            <a href="https://maps.google.com/?q=Vincy+Banquet+North+Karachi" target="_blank" class="map-btn">View Location on Map</a>
+        </div>
+
+   
+
+        <footer style="padding: 20px 0; font-size: 0.8rem; color: var(--text-muted);">
+            We look forward to celebrating with you!
+        </footer>
+    </div>
+
+    <script>
+        // Open Invitation Envelope Animation
+        function openInvitation() {
+            const overlay = document.getElementById('envelope-overlay');
+            const mainContent = document.getElementById('main-content');
+            
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.visibility = 'hidden';
+                mainContent.style.opacity = '1';
+            }, 1000);
+        }
+
+        // Live Countdown Timer logic
+        const targetDate = new Date("August 18, 2026 21:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = days.toString().padStart(2, '0');
+                document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+                document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+                document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+       
+    </script>
+</body>
+</html>
